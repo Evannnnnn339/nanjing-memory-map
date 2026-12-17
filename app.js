@@ -32,7 +32,10 @@
     historyOwned: false,
     lastGalleryTrigger: null,
     lastLightboxTrigger: null,
-    touchStartX: null
+    touchStartX: null,
+    galleryDrag: null,
+    suppressGalleryClick: false,
+    suppressGalleryClickTimer: 0
   };
 
   const preloaded = new Set();
@@ -173,6 +176,7 @@
       image.alt = `${location.name}，照片 ${index + 1}`;
       image.loading = index < 2 ? "eager" : "lazy";
       image.decoding = "async";
+      image.draggable = false;
 
       const showImage = () => image.classList.add("is-loaded");
       image.addEventListener("load", showImage, { once: true });
@@ -188,6 +192,9 @@
     gallery.setAttribute("aria-hidden", "false");
     document.body.classList.add("has-overlay");
     setActiveLocation(location.id);
+    galleryScroll.classList.remove("is-dragging");
+    state.galleryDrag = null;
+    state.suppressGalleryClick = false;
     galleryScroll.scrollTop = 0;
 
     if (pushHistory && window.location.hash !== `#${location.id}`) {
@@ -210,8 +217,12 @@
     gallery.classList.remove("is-open");
     gallery.inert = true;
     gallery.setAttribute("aria-hidden", "true");
+    galleryScroll.classList.remove("is-dragging");
     document.body.classList.remove("has-overlay");
     setActiveLocation(null);
+    state.galleryDrag = null;
+    state.suppressGalleryClick = false;
+    window.clearTimeout(state.suppressGalleryClickTimer);
 
     if (clearHash && window.location.hash) {
       const cleanUrl = `${window.location.pathname}${window.location.search}`;
@@ -366,6 +377,71 @@
       galleryScroll.scrollLeft += event.deltaY;
     },
     { passive: false }
+  );
+
+  galleryScroll.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.button !== 0) return;
+    if (galleryScroll.scrollWidth <= galleryScroll.clientWidth) return;
+    state.galleryDrag = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: galleryScroll.scrollLeft,
+      moved: false
+    };
+  });
+
+  galleryScroll.addEventListener(
+    "pointermove",
+    (event) => {
+      const drag = state.galleryDrag;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+      const distance = event.clientX - drag.startX;
+      if (!drag.moved && Math.abs(distance) > 6) {
+        drag.moved = true;
+        galleryScroll.classList.add("is-dragging");
+        galleryScroll.setPointerCapture(event.pointerId);
+      }
+      if (!drag.moved) return;
+      event.preventDefault();
+      galleryScroll.scrollLeft = drag.startScrollLeft - distance;
+    },
+    { passive: false }
+  );
+
+  const finishGalleryDrag = (event) => {
+    const drag = state.galleryDrag;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    if (drag.moved) {
+      state.suppressGalleryClick = true;
+      window.clearTimeout(state.suppressGalleryClickTimer);
+      state.suppressGalleryClickTimer = window.setTimeout(() => {
+        state.suppressGalleryClick = false;
+      }, 120);
+    }
+    if (galleryScroll.hasPointerCapture(event.pointerId)) {
+      galleryScroll.releasePointerCapture(event.pointerId);
+    }
+    galleryScroll.classList.remove("is-dragging");
+    state.galleryDrag = null;
+  };
+
+  galleryScroll.addEventListener("pointerup", finishGalleryDrag);
+  galleryScroll.addEventListener("pointercancel", finishGalleryDrag);
+  galleryScroll.addEventListener("lostpointercapture", (event) => {
+    if (state.galleryDrag?.pointerId !== event.pointerId) return;
+    galleryScroll.classList.remove("is-dragging");
+    state.galleryDrag = null;
+  });
+
+  galleryGrid.addEventListener(
+    "click",
+    (event) => {
+      if (!state.suppressGalleryClick) return;
+      event.preventDefault();
+      event.stopPropagation();
+      state.suppressGalleryClick = false;
+    },
+    true
   );
 
   lightbox.addEventListener("click", (event) => {
