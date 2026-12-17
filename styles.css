@@ -653,6 +653,18 @@ h1 span + span {
   scroll-snap-type: x proximity;
   scrollbar-color: rgba(245, 239, 227, 0.28) transparent;
   scrollbar-width: thin;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.gallery__scroll.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.gallery__scroll.is-dragging .photo-card {
+  cursor: grabbing;
 }
 
 .gallery__grid {
@@ -686,6 +698,7 @@ h1 span + span {
   box-shadow: 0 18px 46px rgba(0, 0, 0, 0.22);
   cursor: zoom-in;
   scroll-snap-align: center;
+  -webkit-user-drag: none;
 }
 
 .photo-card::after {
@@ -708,6 +721,9 @@ h1 span + span {
   transition:
     opacity 0.55s ease,
     transform 0.85s var(--ease);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
 .photo-card img.is-loaded {
