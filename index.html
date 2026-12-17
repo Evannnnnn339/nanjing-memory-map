@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#e8e1d3" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      name="description"
+      content="一张以南京八处地点为入口的照片记忆地图，收录三十五张南京日常照片。"
+    />
+    <title>南京记忆地图</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="paper-noise" aria-hidden="true"></div>
+
+    <main class="site-shell">
+      <section class="intro" aria-labelledby="site-title">
+        <div class="intro__top">
+          <p class="eyebrow">
+            <span class="eyebrow__line" aria-hidden="true"></span>
+            NANJING · PHOTO MEMORY MAP
+          </p>
+          <h1 id="site-title">
+            <span>南京</span>
+            <span>记忆地图</span>
+          </h1>
+          <p class="intro__lede">八处地方，三十五张照片。</p>
+          <div class="intro__hint">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h13M13 6l6 6-6 6" />
+            </svg>
+            <p>点击地图上的地点，打开照片</p>
+          </div>
+        </div>
+
+        <div class="intro__stats" aria-label="作品信息">
+          <div class="stat">
+            <strong>08</strong>
+            <span>地点</span>
+          </div>
+          <div class="stat">
+            <strong>35</strong>
+            <span>照片</span>
+          </div>
+          <div class="stat stat--location">
+            <strong>32°N</strong>
+            <span>南京</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="map-section" aria-label="南京照片地图">
+        <div class="map-frame" id="mapFrame">
+          <img
+            class="map-art map-art--real"
+            src="./assets/nanjing-basemap.webp"
+            alt=""
+            aria-hidden="true"
+            draggable="false"
+          />
+          <svg
+            class="map-art map-art--legacy"
+            viewBox="0 0 1200 800"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#f5f0e4" />
+                <stop offset="0.55" stop-color="#ede7d9" />
+                <stop offset="1" stop-color="#e8e1d2" />
+              </linearGradient>
+              <linearGradient id="water" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#b7d1c9" />
+                <stop offset="1" stop-color="#82aaa4" />
+              </linearGradient>
+              <linearGradient id="hill" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#dce3cd" />
+                <stop offset="1" stop-color="#c5d2b7" />
+              </linearGradient>
+              <pattern id="fine-grid" width="80" height="80" patternUnits="userSpaceOnUse">
+                <path d="M80 0H0V80" fill="none" stroke="#5e6b60" stroke-width="1" opacity="0.22" />
+              </pattern>
+              <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse">
+                <circle cx="4" cy="7" r="1" fill="#52625a" opacity="0.18" />
+                <circle cx="17" cy="15" r="0.8" fill="#52625a" opacity="0.12" />
+              </pattern>
+              <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#293b32" flood-opacity="0.14" />
+              </filter>
+            </defs>
+
+            <rect width="1200" height="800" fill="url(#paper)" />
+            <rect width="1200" height="800" fill="url(#fine-grid)" />
+            <rect width="1200" height="800" fill="url(#grain)" />
+
+            <!-- 长江意象 -->
+            <path
+              d="M-70 80C39 123 146 167 169 279C191 389 144 552 77 665C49 716 8 760-45 802H-70Z"
+              fill="url(#water)"
+              opacity="0.92"
+            />
+            <path
+              d="M-15 42C88 100 185 167 201 277C220 405 164 565 97 683C73 728 47 767 16 800"
+              fill="none"
+              stroke="#f7f4eb"
+              stroke-width="7"
+              opacity="0.82"
+            />
+
+            <!-- 紫金山 -->
+            <path
+              d="M746 327C790 249 861 210 948 219C1026 228 1105 263 1148 340C1181 400 1173 490 1110 532C1035 581 912 554 835 512C765 474 712 404 746 327Z"
+              fill="url(#hill)"
+            />
+            <path
+              d="M772 342C817 277 884 249 952 255C1017 261 1070 289 1103 345C1126 385 1118 448 1073 482C1013 527 920 507 852 474C804 450 756 392 772 342Z"
+              fill="none"
+              stroke="#738b69"
+              stroke-width="2"
+              stroke-dasharray="3 10"
+              opacity="0.75"
+            />
+            <path
+              d="M805 356C843 306 899 284 953 291C997 297 1037 321 1058 359C1072 384 1067 427 1034 451C989 484 924 469 871 443C836 426 794 390 805 356Z"
+              fill="none"
+              stroke="#738b69"
+              stroke-width="2"
+              opacity="0.5"
+            />
+            <path
+              d="M846 368C873 336 908 321 947 325C976 329 1003 344 1016 371C1025 391 1018 411 994 427C959 449 913 439 878 420C855 408 838 386 846 368Z"
+              fill="none"
+              stroke="#738b69"
+              stroke-width="2"
+              opacity="0.45"
+            />
+
+            <!-- 玄武湖 -->
+            <path
+              d="M378 312C393 254 438 208 505 192C569 176 630 201 659 259C683 307 672 358 629 391C579 429 503 422 442 400C397 384 367 351 378 312Z"
+              fill="url(#water)"
+              opacity="0.92"
+            />
+            <path
+              d="M444 309C459 270 498 250 535 261C566 270 579 305 562 336C544 369 497 375 465 355C443 341 436 326 444 309Z"
+              fill="#e7e7c7"
+              opacity="0.8"
+            />
+            <path
+              d="M539 233C560 219 593 224 609 244C627 266 621 295 598 307C572 320 544 309 532 286C522 264 523 245 539 233Z"
+              fill="#dfe4c5"
+              opacity="0.74"
+            />
+
+            <!-- 清凉山与红山 -->
+            <path
+              d="M153 475C171 432 218 414 260 429C299 443 321 479 305 511C286 548 227 555 187 534C158 519 141 501 153 475Z"
+              fill="#d7dfc5"
+            />
+            <path
+              d="M175 482C190 456 219 447 246 455C272 463 287 484 279 503C270 526 232 532 204 519C184 510 167 498 175 482Z"
+              fill="none"
+              stroke="#738b69"
+              stroke-width="2"
+              opacity="0.65"
+            />
+            <path
+              d="M517 102C537 52 593 22 650 34C704 45 750 87 750 131C748 169 706 183 652 172C600 161 552 160 526 136C513 125 510 115 517 102Z"
+              fill="url(#hill)"
+            />
+            <path
+              d="M547 102C563 68 602 48 642 55C679 62 711 88 714 119C716 142 686 151 651 145C613 139 580 139 559 124C549 117 543 111 547 102Z"
+              fill="none"
+              stroke="#738b69"
+              stroke-width="2"
+              opacity="0.55"
+            />
+
+            <!-- 莫愁湖 -->
+            <path
+              d="M132 566C149 530 194 509 238 519C276 527 300 553 288 583C276 615 228 629 183 615C148 604 121 590 132 566Z"
+              fill="url(#water)"
+              opacity="0.9"
+            />
+            <ellipse cx="242" cy="567" rx="27" ry="14" fill="#dfe4c5" opacity="0.75" transform="rotate(18 242 567)" />
+
+            <!-- 秦淮河 -->
+            <path
+              d="M66 667C159 624 261 644 332 681C397 715 441 694 497 666C563 633 628 642 701 700C754 741 840 753 933 713C995 687 1057 678 1134 693"
+              fill="none"
+              stroke="url(#water)"
+              stroke-width="22"
+              stroke-linecap="round"
+              opacity="0.9"
+            />
+            <path
+              d="M66 667C159 624 261 644 332 681C397 715 441 694 497 666C563 633 628 642 701 700C754 741 840 753 933 713C995 687 1057 678 1134 693"
+              fill="none"
+              stroke="#eef2df"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity="0.82"
+            />
+
+            <!-- 城市道路与明城墙意象 -->
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M290 400C336 315 439 260 549 255C682 248 813 292 881 374C946 452 907 580 792 650C687 714 516 722 392 667C297 625 244 506 290 400Z"
+                stroke="#fffaf0"
+                stroke-width="18"
+                opacity="0.9"
+              />
+              <path
+                d="M290 400C336 315 439 260 549 255C682 248 813 292 881 374C946 452 907 580 792 650C687 714 516 722 392 667C297 625 244 506 290 400Z"
+                stroke="#53685b"
+                stroke-width="3.2"
+                stroke-dasharray="4 11"
+                opacity="0.9"
+              />
+              <path d="M105 350C254 369 363 390 465 434C599 491 703 488 844 398C938 338 1021 320 1143 328" stroke="#fffaf0" stroke-width="13" opacity="0.78" />
+              <path d="M343 87C373 190 412 294 453 418C485 512 491 635 472 762" stroke="#fffaf0" stroke-width="12" opacity="0.8" />
+              <path d="M226 158C269 221 324 280 411 337C505 399 608 446 728 463C835 479 947 476 1087 537" stroke="#fffaf0" stroke-width="10" opacity="0.78" />
+              <path d="M263 699C337 599 397 510 473 421C552 329 671 265 803 190" stroke="#fffaf0" stroke-width="9" opacity="0.68" />
+              <path d="M556 74C565 167 575 247 596 331C618 420 649 504 705 596" stroke="#fffaf0" stroke-width="8" opacity="0.62" />
+            </g>
+
+            <!-- 城市肌理 -->
+            <g fill="#69766c" opacity="0.24">
+              <circle cx="360" cy="441" r="3" />
+              <circle cx="389" cy="475" r="2.5" />
+              <circle cx="478" cy="506" r="2.4" />
+              <circle cx="532" cy="464" r="2.8" />
+              <circle cx="604" cy="505" r="2.2" />
+              <circle cx="661" cy="561" r="2.6" />
+              <circle cx="584" cy="592" r="2.2" />
+              <circle cx="504" cy="607" r="2.7" />
+              <circle cx="353" cy="577" r="2.2" />
+              <circle cx="728" cy="527" r="2.3" />
+              <circle cx="784" cy="598" r="2.5" />
+            </g>
+          </svg>
+
+          <div class="map-markers" id="mapMarkers" aria-label="地点"></div>
+
+          <div class="map-compass" aria-hidden="true">
+            <span class="map-compass__n">N</span>
+            <span class="map-compass__arrow"></span>
+          </div>
+
+          <p class="map-note" aria-hidden="true">
+            <span>南京</span>
+            <span>城市记忆地图</span>
+          </p>
+          <a
+            class="map-attribution"
+            href="https://www.openstreetmap.org/copyright"
+            target="_blank"
+            rel="noreferrer"
+          >
+            © OpenStreetMap contributors
+          </a>
+        </div>
+
+        <nav class="location-rail" id="locationRail" aria-label="按地点浏览照片"></nav>
+      </section>
+    </main>
+
+    <section
+      class="gallery"
+      id="gallery"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="galleryTitle"
+      aria-hidden="true"
+    >
+      <div class="gallery__surface">
+        <header class="gallery__header">
+          <button class="gallery__back" id="closeGallery" type="button" aria-label="返回地图">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 12H6M11 7l-5 5 5 5" />
+            </svg>
+            <span>返回地图</span>
+          </button>
+          <div class="gallery__heading">
+            <span class="gallery__number" id="galleryNumber">01</span>
+            <h2 id="galleryTitle">南京大学鼓楼校区</h2>
+          </div>
+          <p class="gallery__count" id="galleryCount">5 张照片</p>
+        </header>
+        <div class="gallery__scroll" id="galleryScroll" tabindex="-1">
+          <div class="gallery__grid" id="galleryGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-label="照片大图"
+      aria-hidden="true"
+    >
+      <button class="lightbox__close" id="closeLightbox" type="button" aria-label="关闭大图">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5l14 14M19 5L5 19" />
+        </svg>
+      </button>
+      <button class="lightbox__nav lightbox__nav--prev" id="prevPhoto" type="button" aria-label="上一张照片">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M15 4l-8 8 8 8" />
+        </svg>
+      </button>
+      <div class="lightbox__stage">
+        <div class="lightbox__loader" id="lightboxLoader" aria-hidden="true"></div>
+        <img id="lightboxImage" alt="" />
+      </div>
+      <button class="lightbox__nav lightbox__nav--next" id="nextPhoto" type="button" aria-label="下一张照片">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 4l8 8-8 8" />
+        </svg>
+      </button>
+      <p class="lightbox__counter" id="lightboxCounter" aria-live="polite">1 / 5</p>
+    </section>
+
+    <script src="./data.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
